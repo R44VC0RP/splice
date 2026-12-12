@@ -1,0 +1,95 @@
+/* Review in the Notes panel and the Before / Now wipe on the Program monitor.
+   Same dense dark Keys scale as app.css: raised keys in recessed wells, flat
+   colour only from the kit's accent and danger. */
+
+/* ---------- Notes bar: filter, search, urgent, previous and next ---------- */
+.nt { container-type: inline-size; }
+.nt-bar.rv-bar { height: auto; min-height: 34px; flex-wrap: wrap; justify-content: flex-start; gap: 6px; padding: 5px 8px; }
+.rv-filter { flex: none; display: inline-flex; gap: 2px; height: 24px; padding: 2px; border-radius: 7px; background: var(--sunk); box-shadow: inset 0 1px 0 var(--well-edge), 0 0 0 1px var(--line); }
+.rv-filter [role="radio"] { display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 7px; border: 0; border-radius: 5px; background: transparent; color: var(--muted);
+  font-size: var(--fs); line-height: 16px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: color var(--t-color) ease-out; }
+.rv-filter [role="radio"][aria-checked="true"] { color: var(--ink); background: var(--face); box-shadow: inset 0 1px 0 var(--hi), 0 0 0 1px var(--line); }
+@media (hover: hover) and (pointer: fine) { .rv-filter [role="radio"]:not([aria-checked="true"]):hover { color: var(--ink); transition-duration: 0ms; } }
+.rv-filter [role="radio"]:focus-visible { box-shadow: 0 0 0 1px var(--ink); }
+.rv-n { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--muted); font-variant-numeric: tabular-nums; }
+.rv-n.hot { color: var(--accent-text); }
+.rv-search { flex: 1 1 120px; min-width: 96px; }
+.rv-bar > .nt-key { flex: none; }
+.rv-nav { flex: none; display: inline-flex; align-items: center; }
+.rv-pos { min-width: 5ch; font-size: var(--fs-meta); color: var(--muted); text-align: center; white-space: nowrap; }
+.nt-key:disabled { opacity: 0.35; cursor: default; background: transparent; }
+@container (max-width: 520px) {
+  .rv-search { order: 9; flex-basis: 100%; }
+  .rv-add { width: var(--ctl); padding: 0; }
+  .rv-add-label { display: none; }
+}
+
+/* ---------- Sections ---------- */
+.rv-section { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 12px; color: var(--muted); font-size: var(--fs-meta); font-weight: 500; box-shadow: inset 0 -1px 0 var(--line); }
+.rv-section .rv-n { margin-left: 2px; }
+
+/* ---------- A note's state ---------- */
+.rv-pill { flex: none; height: 16px; padding: 0 5px; border-radius: 4px; font-size: var(--fs-meta); line-height: 16px; font-weight: 500; white-space: nowrap; }
+.rv-pill.ready { color: var(--accent-text); background: color-mix(in oklch, var(--accent) 14%, transparent); }
+.rv-pill.urgent { color: var(--danger); background: color-mix(in oklch, var(--danger) 14%, transparent); }
+/* the urgent key waits for the pointer or the keyboard; the pill shows the state */
+@media (hover: hover) and (pointer: fine) {
+  .nt-row:not(.selected):not(:hover):not(:focus-within) .rv-urgent-key { opacity: 0; }
+}
+.nt-row .nt-thumb { align-self: start; }
+.nt-row .nt-head { flex-wrap: wrap; row-gap: 2px; }
+
+/* ---------- Review thread ---------- */
+.rv-thread { display: flex; flex-direction: column; gap: 6px; margin: 2px 0 0; padding: 6px 8px; list-style: none; border-radius: 6px; background: var(--sunk); box-shadow: inset 0 1px 0 var(--well-edge); }
+.rv-ev { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.rv-ev-head { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: var(--fs-meta); line-height: 15px; color: var(--muted); }
+.rv-who { color: var(--ink); font-weight: 500; }
+.rv-when { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rv-ev-text { max-width: none; margin: 0; color: var(--ink); font-size: var(--fs); line-height: 17px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.nt-row:not(.selected) .rv-ev-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.nt-row.done .rv-ev-text, .nt-row.done .rv-who { color: var(--muted); }
+
+/* ---------- Actions: look, then decide ---------- */
+.rv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 2px; }
+.rv-actions .btn { height: 22px; padding: 0 7px; }
+.rv-actions .btn .icon { width: 13px; height: 13px; }
+.rv-actions .btn.ghost { color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .rv-actions .btn.ghost:hover { color: var(--ink); } }
+.rv-actions .btn[aria-pressed="true"] { --k-face: var(--sunk); --k-hi: var(--well-edge); --k-depth: 0px; color: var(--ink); }
+.rv-actions .btn.ghost[aria-pressed="true"] { background: var(--sunk); box-shadow: inset 0 1px 0 var(--well-edge); }
+.rv-handles { min-width: 0; font-family: var(--font-mono); font-size: var(--fs-meta) !important; }
+.rv-decide { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.rv-ask { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.rv-ask .btn { height: 22px; }
+.rv-ask-field { flex: 1; min-width: 0; height: 24px; padding: 0 8px; border: 0; border-radius: 6px; background: var(--bg); color: var(--ink); font-size: var(--fs);
+  box-shadow: inset 0 1px 0 var(--well-edge), 0 0 0 1px var(--line); }
+.rv-ask-field:focus { outline: none; box-shadow: 0 0 0 1px var(--ink); }
+
+/* a note waiting for review on the ruler */
+.flag.sent .flag-tab, .flag.sent .flag-bar { background: var(--accent); }
+
+/* ---------- Before / Now wipe on the Program monitor ---------- */
+.rv-wipe { position: absolute; z-index: 3; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.rv-wipe.ready { cursor: ew-resize; }
+.rv-before { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.rv-wipe:not(.ready) .rv-before, .rv-wipe:not(.ready) .rv-line { visibility: hidden; }
+.rv-line { position: absolute; left: 0; top: 0; bottom: 0; width: 0; pointer-events: none; will-change: transform; }
+.rv-line::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--ink); box-shadow: 0 0 0 1px oklch(0 0 0 / 0.3); }
+.rv-knob { position: absolute; left: -14px; top: 50%; display: grid; place-items: center; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; pointer-events: auto; cursor: ew-resize; color: var(--ink);
+  background: var(--face); box-shadow: inset 0 1px 0 var(--hi), 0 0 0 1px var(--line-hover), 0 2px 0 var(--lo); outline: none;
+  transition: background-color var(--t-color) ease-out, scale 160ms var(--ease-out); }
+.rv-knob .icon { width: 14px; height: 14px; }
+@media (hover: hover) and (pointer: fine) { .rv-wipe.ready:hover .rv-knob { background: var(--face-hover); transition-duration: 0ms, 160ms; } }
+.rv-wipe.dragging .rv-knob { scale: 0.94; background: var(--face-hover); }
+.rv-knob:focus-visible { box-shadow: inset 0 1px 0 var(--hi), 0 0 0 1px var(--ink), 0 0 0 3px oklch(0 0 0 / 0.45); }
+.rv-tag { position: absolute; top: 8px; padding: 2px 6px; border-radius: 4px; background: color-mix(in oklch, var(--bg) 84%, transparent); color: var(--ink);
+  font-size: var(--fs-meta); line-height: 15px; font-weight: 500; white-space: nowrap; transition: opacity 120ms ease-out; }
+.rv-tag.before { right: 8px; }
+.rv-tag.now { left: 8px; }
+.rv-tag.gone { opacity: 0; }
+.rv-close { position: absolute; z-index: 1; top: 6px; right: 6px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 5px;
+  background: color-mix(in oklch, var(--bg) 84%, transparent); color: var(--ink); cursor: pointer; transition: background-color var(--t-color) ease-out; }
+.rv-close .icon { width: 12px; height: 12px; }
+@media (hover: hover) and (pointer: fine) { .rv-close:hover { background: var(--bg); transition-duration: 0ms; } }
+.rv-close:focus-visible { box-shadow: 0 0 0 1px var(--ink); }
+.rv-loading { position: absolute; left: 8px; top: 8px; padding: 2px 6px; border-radius: 4px; background: color-mix(in oklch, var(--bg) 84%, transparent); color: var(--muted); font-size: var(--fs-meta); line-height: 15px; }
